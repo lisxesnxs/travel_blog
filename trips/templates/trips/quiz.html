@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест совместимости попутчиков</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .quiz-card {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+            overflow: hidden;
+        }
+        .card-header {
+            background-color: #0d6efd;
+            color: #ffffff;
+            text-align: center;
+            padding: 25px;
+        }
+        .card-header h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.6rem;
+        }
+        .card-header p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .card-body {
+            padding: 30px;
+        }
+        .question-block {
+            margin-bottom: 25px;
+        }
+        .question-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 12px;
+        }
+        .choices-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .choice-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .choice-item:hover {
+            background-color: #e9ecef;
+            border-color: #ced4da;
+        }
+        .choice-item input {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .choice-item span {
+            font-size: 0.95rem;
+            color: #495057;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #dee2e6;
+            margin: 25px 0;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background-color: #0d6efd;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(13,110,253,0.2);
+            transition: background-color 0.2s;
+        }
+        .btn-submit:hover {
+            background-color: #0b5ed7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-card">
+        <div class="card-header">
+            <h3>Умный подбор TravelTogether</h3>
+            <p>Пройдите тест, чтобы рассчитать процент совместимости с организаторами</p>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+                
+                {% for q in questions %}
+                <div class="question-block">
+                    <div class="question-title">{{ forloop.counter }}. {{ q.question }}</div>
+                    <div class="choices-list">
+                        {% for key, value in q.choices.items %}
+                        <label class="choice-item">
+                            <input type="radio" name="{{ q.id }}" value="{{ key }}" required>
+                            <span>{{ value }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% if not forloop.last %}<hr>{% endif %}
+                {% endfor %}
+                
+                <button type="submit" class="btn-submit">Сохранить ответы</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

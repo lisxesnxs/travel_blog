@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Доступные поездки — TravelTogether</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+            background-color: #212529;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-btn {
+            background-color: #0d6efd;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .nav-btn:hover {
+            background-color: #0b5ed7;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .page-title {
+            font-size: 2rem;
+            color: #212529;
+            margin-bottom: 30px;
+        }
+        .no-trips-card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .no-trips-card h4 {
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+        .admin-btn {
+            display: inline-block;
+            background-color: transparent;
+            color: #495057;
+            border: 2px solid #6c757d;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .admin-btn:hover {
+            background-color: #6c757d;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">🚀 TravelTogether</a>
+        <div style="display: flex; gap: 15px;">
+            <a href="/create/" class="nav-btn" style="background-color: #198754;">➕ Создать поездку</a>
+            <a href="/quiz/" class="nav-btn">Пройти тест совместимости</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="page-title">Найти попутчиков</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+            {% for trip in trips %}
+            <div style="background: #ffffff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                        <h3 style="margin: 0; color: #0d6efd; font-size: 1.3rem;">{{ trip.title }}</h3>
+                        <span style="background-color: #198754; color: #ffffff; padding: 5px 10px; border-radius: 4px; font-weight: bold; font-size: 0.85rem;">
+                            {{ trip.match_rate }}% совпадение
+                        </span>
+                    </div>
+                    <p style="margin: 0 0 15px 0; color: #6c757d; font-size: 0.85rem;">Организатор: @{{ trip.creator.username }}</p>
+                    <p style="color: #495057; font-size: 0.95rem; line-height: 1.4;">{{ trip.description }}</p>
+                </div>
+                <div style="margin-top: 20px; border-top: 1px solid #dee2e6; padding-top: 15px; display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 0.85rem; color: #6c757d;">👥 мест: {{ trip.max_slots }}</span>
+                    
+                    {% if trip.creator == request.user %}
+                        <span style="color: #198754; font-weight: bold; font-size: 0.9rem;">Это ваша поездка</span>
+                    {% else %}
+                        <a href="/apply/{{ trip.id }}/" style="background-color: #212529; color: #ffffff; padding: 8px 15px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 0.9rem;">Откликнуться</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-trips-card" style="grid-column: 1 / -1;">
+                <h4>Пока нет активных поездок. Нажмите «Создать поездку» в верхнем меню!</h4>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+
+
+</html>
